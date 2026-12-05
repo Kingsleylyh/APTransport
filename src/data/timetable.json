@@ -1,0 +1,8 @@
+{
+  "note": "Simulated. Peak windows 7:30-8:45 have no timetable: each is a 15-min Slot that departs at its end. B3, V1, V2 are spare vehicles for advice.",
+  "peakWindows": { "from": "07:30", "to": "08:45", "minutes": 15 },
+  "routes": {
+    "R1": { "vehicleIds": ["B1"], "departures": ["09:30", "10:30", "11:30", "12:30", "13:30", "14:30", "15:00", "15:30", "16:00", "16:30", "17:00", "17:30", "18:00", "18:30", "19:30"] },
+    "R2": { "vehicleIds": ["B2"], "departures": ["09:00", "10:00", "11:00", "12:00", "13:00", "14:00", "15:00", "16:00", "17:00", "17:15", "17:30", "18:00", "18:30", "19:00"] }
+  }
+}

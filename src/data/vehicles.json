@@ -1,0 +1,7 @@
+[
+  { "id": "B1", "name": "Bus 1", "type": "bus", "seats": 40 },
+  { "id": "B2", "name": "Bus 2", "type": "bus", "seats": 40 },
+  { "id": "B3", "name": "Bus 3", "type": "bus", "seats": 40 },
+  { "id": "V1", "name": "Van 1", "type": "van", "seats": 12 },
+  { "id": "V2", "name": "Van 2", "type": "van", "seats": 12 }
+]
