@@ -6,7 +6,7 @@ import type { Booking, Slot } from './logic/slots'
 
 export type Role = 'student' | 'scanner' | 'office'
 export type Me = { uid: string; name: string; role: Role; studentId?: string }
-export type Boarding = { id: string; vehicleId: string; slotId: string; uid?: string; studentId: string; kind: 'booked' | 'walkUp'; at: number }
+export type Boarding = { id: string; vehicleId: string; slotId: string; uid?: string; studentId: string; at: number }
 export type Tap = { id: string; uid: string; slotId: string; at: number; reason?: string; otherText?: string; bookedSlotId?: string }
 export type Approval = { id: string; status: 'prepared' | 'approved'; plan: { bus: number; van: number }; at: number }
 

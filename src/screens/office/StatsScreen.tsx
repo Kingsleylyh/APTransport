@@ -52,12 +52,12 @@ export default function StatsScreen() {
     .map(([key, ts]) => ({ key, taps: ts.length, unmet: ts.filter((t) => !t.bookedSlotId).length, ts }))
     .sort((a, b) => b.unmet - a.unmet)
 
-  // 4. today's misses and walk-ups (misses are derived)
+  // 4. today's misses (derived)
   const today = slots.filter((s) => bookings.some((b) => b.slotId === s.id) || boardings.some((b) => b.slotId === s.id))
   const mw = today.map((s) => ({
     s, missed: bookings.filter((b) => b.slotId === s.id && b.status === 'active' && b.departAt < now).length,
-    walkUps: boardings.filter((b) => b.slotId === s.id && b.kind === 'walkUp').length,
-  })).filter((x) => x.missed || x.walkUps)
+    boarded: boardings.filter((b) => b.slotId === s.id).length,
+  })).filter((x) => x.missed)
 
   // 5. recommendations: full on ≥3 of last 5 same weekdays AND ≥10 unmet demand
   const recs = Object.entries(history.slots).flatMap(([key, weeks]) => DAYS.map((_, dow) => {
@@ -72,7 +72,7 @@ export default function StatsScreen() {
   return (
     <div className="stack">
       <section className="card stack">
-        <h2>Recommendations</h2>
+        <h2 className="section-title">Recommendations</h2>
         {recs.length === 0 && <p className="muted">No slot meets the rule yet (full on ≥ 3 of last 5 same weekdays and ≥ 10 students with no seat).</p>}
         {recs.map((r) => {
           const [rt, t] = r.key.split('_')
@@ -86,7 +86,7 @@ export default function StatsScreen() {
       </section>
 
       <section className="card stack">
-        <div className="row"><h2>Peak heatmap</h2><span className="muted small">avg riders, 5 weeks</span></div>
+        <div className="row"><h2 className="section-title">Peak heatmap</h2><span className="muted small">avg riders, 5 weeks</span></div>
         <div className="seg">{routes.map((r) => <button key={r.id} className={r.id === routeId ? 'on' : ''} onClick={() => setRouteId(r.id)}>{r.name}</button>)}</div>
         <div className="heat" style={{ gridTemplateColumns: `4.5em repeat(5, 1fr)` }}>
           <span />{DAYS.map((d) => <b key={d} className="small center">{d}</b>)}
@@ -103,13 +103,13 @@ export default function StatsScreen() {
       </section>
 
       <section className="card stack">
-        <div className="row"><h2>Unmet demand</h2><span className="muted small">last 4 weeks</span></div>
+        <div className="row"><h2 className="section-title">Unmet demand</h2><span className="muted small">last 4 weeks</span></div>
         <p className="muted small">Full-slot taps (light) and how many found no alternative (dark).</p>
         <Bars rows={unmet.slice(0, 8).map((u) => ({ label: keyLabel(u.key), value: u.taps, sub: u.unmet, note: `${u.unmet}/${u.taps}` }))} />
       </section>
 
       <section className="card stack">
-        <h2>Why students wanted the slot</h2>
+        <h2 className="section-title">Why students wanted the slot</h2>
         {unmet.slice(0, 3).map((u) => (
           <div key={u.key} className="stack tight">
             <b className="small">{keyLabel(u.key)}</b>
@@ -120,10 +120,10 @@ export default function StatsScreen() {
       </section>
 
       <section className="card stack">
-        <div className="row"><h2>Misses and walk-ups</h2><span className="muted small">today</span></div>
+        <div className="row"><h2 className="section-title">Missed bookings</h2><span className="muted small">today</span></div>
         {mw.length === 0 && <p className="muted">None yet today.</p>}
-        {mw.map(({ s, missed, walkUps }) => (
-          <div key={s.id} className="row small"><span>{slotLabel(s)} · {routeById(s.routeId).name}</span><span>{missed} missed · {walkUps} walk-ups refilled</span></div>
+        {mw.map(({ s, missed, boarded }) => (
+          <div key={s.id} className="row small"><span>{slotLabel(s)} · {routeById(s.routeId).name}</span><span>{missed} missed · {boarded} boarded</span></div>
         ))}
       </section>
     </div>

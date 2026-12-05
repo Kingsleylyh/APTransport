@@ -45,19 +45,6 @@ export function alternatives(s: Slot, slots: Slot[], bookings: Booking[], now: n
 /** Scans are accepted from 10 min before the slot departure until the vehicle departs. */
 export const inBoardingWindow = (s: Slot, now: number) => slotDeparture(s) - 10 * MIN <= now && now <= slotDeparture(s)
 
-/**
- * Walk-up seat rule (SPEC decision 15, Option B). Before the last 2 min, walk-ups only get seats no booking holds;
- * in the last 2 min any free seat on the vehicle is open.
- */
-export function walkUpAllowed(p: {
-  now: number; departAt: number; seatsPlanned: number; boardedInSlot: number; unscannedBookings: number
-  vehicleSeats: number; vehicleBoarded: number
-}) {
-  if (p.vehicleBoarded >= p.vehicleSeats) return false
-  if (p.now >= p.departAt - 2 * MIN) return true
-  return p.seatsPlanned - p.boardedInSlot - p.unscannedBookings > 0
-}
-
 export const SLOT_REASONS = {
   classEnds: 'Class ends just before',
   late: 'Running late',

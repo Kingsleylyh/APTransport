@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { deriveMissBan } from './missBan'
-import { alternatives, bookBlock, seatsLeft, walkUpAllowed, type Booking, type Slot } from './slots'
+import { alternatives, bookBlock, seatsLeft, type Booking, type Slot } from './slots'
 import { DAY, HOUR, MIN, fmtTime, mytAt, mytDow } from './time'
 import { tripState } from './vehicles'
 import { forecastRiders, vehicleAdvice } from '../ai/forecast'
@@ -64,18 +64,6 @@ describe('slots', () => {
     const slots = [slot('e1', '17:00'), slot('e2', '17:15'), s, slot('l1', '18:00'), slot('l2', '18:30')]
     const fullE2 = Array.from({ length: 40 }, () => bk('e2'))
     expect(alternatives(s, slots, fullE2, now).map((x) => x.id)).toEqual(['e1', 'l1'])
-  })
-})
-
-describe('walkUpAllowed', () => {
-  const base = { departAt: T0, seatsPlanned: 40, vehicleSeats: 40 }
-  it('before the last 2 min, only seats no booking holds', () => {
-    expect(walkUpAllowed({ ...base, now: T0 - 5 * MIN, boardedInSlot: 30, unscannedBookings: 10, vehicleBoarded: 30 })).toBe(false)
-    expect(walkUpAllowed({ ...base, now: T0 - 5 * MIN, boardedInSlot: 30, unscannedBookings: 9, vehicleBoarded: 30 })).toBe(true)
-  })
-  it('last 2 min: any free seat', () => {
-    expect(walkUpAllowed({ ...base, now: T0 - MIN, boardedInSlot: 30, unscannedBookings: 10, vehicleBoarded: 30 })).toBe(true)
-    expect(walkUpAllowed({ ...base, now: T0 - MIN, boardedInSlot: 40, unscannedBookings: 0, vehicleBoarded: 40 })).toBe(false)
   })
 })
 
