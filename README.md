@@ -24,9 +24,9 @@ APTransport makes the APU campus shuttle predictable. Students see where every b
 
 ## The problem
 
-| # | Problem | Evidence |
-|---|---|---|
-| P1 | **Timetables lie.** APU shuttles already carry GPS, but students only see a fixed timetable, so they can't tell when the bus will really come. | APU's own notice says buses may not follow the schedule at peak times, and there is **no timetable at all from 7:30 to 8:45 am**. Real-time arrival info cuts perceived waiting by about 13% and actual waiting by almost 2 minutes ([Watkins et al. 2011](https://ideas.repec.org/a/eee/transa/v45y2011i8p839-848.html)), and raises rider satisfaction ([Ferris et al., CHI 2010](https://homes.cs.washington.edu/%7Eborning/papers/ferris-chi2010-onebusaway.pdf)). |
+| No. | Problem |
+|---|---|
+| P1 | **Timetables is inaccurate.** APU shuttles already carry GPS, but students only see a fixed timetable, so they can't tell when the bus will really come. APU's own notice says buses may not follow the schedule at peak times, and there is **no timetable at all from 7:30 to 8:45 am**. Real-time arrival info cuts perceived waiting by about 13% and actual waiting by almost 2 minutes ([Watkins et al. 2011](https://ideas.repec.org/a/eee/transa/v45y2011i8p839-848.html)), and raises rider satisfaction ([Ferris et al., CHI 2010](https://homes.cs.washington.edu/%7Eborning/papers/ferris-chi2010-onebusaway.pdf)). |
 | P2 | **No queue system.** Boarding is first come, first served and seats aren't guaranteed. Students can't tell when to join the line, lines get long, and people skip them. Waiting time rises sharply as a line nears bus capacity. |
 | P3 | **The fleet doesn't match demand.** The same buses run whether a slot has 80 students or 8: long lines at peak, near-empty buses off-peak. Nobody records how many students were left behind. |
 
@@ -47,7 +47,7 @@ APTransport makes the APU campus shuttle predictable. Students see where every b
 
 The forecast (`src/ai/forecast.ts`) is a **simulated prototype model**. It looks up typical demand for that weekday and time from 5 weeks of history, then adjusts for live signals: bookings so far, hours left, and full-slot taps. It has exactly the inputs and output a trained model would have, so a real model trained on APU ridership can replace it without touching the rest of the app. The UI labels every forecast "simulated". From the forecast, a plain rule picks the fewest vehicles that fit the expected riders plus a 10% margin.
 
-### Honest scope
+### Limitations
 
 All data is **simulated**: timetable, routes, buses, students, history, and the passing of time (a shared demo clock). The routes themselves are real Bukit Jalil roads taken from OpenStreetMap. In a real rollout the map would read APU's existing shuttle GPS feed and the forecast would be trained on real boarding data.
 
@@ -159,7 +159,7 @@ firestore.rules           security rules
 SPEC.md                   full specification: every rule, decision and formula
 ```
 
-## Limits and future work
+## Future work
 
 - **Real data:** read APU's live shuttle GPS feed instead of simulated positions; train the forecast on real boarding and full-slot data, retrained nightly.
 - **APSpace:** ship as a "Shuttle" module inside APSpace with APU single sign-on.
