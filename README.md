@@ -5,8 +5,8 @@
     <img src="public/video-poster.jpg" alt="Watch the APTransport demo video (30 s)" width="720" />
   </a>
   <br />
-  <b>▶ <a href="https://aptransport-e0ecf.web.app/APTransport-user-story-v2.mp4">Watch the demo video (30 s)</a></b>
-  · <a href="public/APTransport-user-story-v2.mp4">download from this repo</a>
+  <b>▶ <a href="https://aptransport-e0ecf.web.app/APTransport-user-story-v2.mp4">Watch the showcase video (30 s)</a></b>
+  · <a> Video made with Claude, Hi3D and Blender</a>
 </p>
 
 # APTransport
