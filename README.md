@@ -174,6 +174,22 @@ SPEC.md                   full specification: every rule, decision and formula
 - **APSpace:** ship as a "Shuttle" module inside APSpace with APU single sign-on.
 - **Not built:** waitlist alerts when a full slot reopens, push notifications, dark mode.
 
+## Team
+
+| Name | Role | Description
+|---|---|---|
+| Kingsley Leong | Tech Lead | Web app development |
+| Chan Jie Wei | Business Analyst | Market Research |
+| Wong Kai Jun | Illustration & Media | Blender & Hi3D Modelling |
+| Chai Hong Zhi | Project Manager | Coordinate Projects |
+
+## Acknowledgements
+
+Our team would like to specially thank:
+- The **ATOX × TAMAPUSC Malaysia AI Hackathon** organisers, **Hi3D** mentors and judges for providing meaningful sessions and support throughout the development
+- All APU students who answered our survey
+- The open-source projects this is built on: [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors, [OSRM](https://project-osrm.org/), [Leaflet](https://leafletjs.com/), [React](https://react.dev/), [Vite](https://vite.dev/), [Firebase](https://firebase.google.com/) and [Lucide](https://lucide.dev/) icons.
+
 ## Sources
 
 - [APU shuttle services notice (Apr 2025)](https://publicwebsite-media.apu.edu.my/assets/2025-03/APU-SHUTTLE-SERVICES-WEF-20250403.pdf)
