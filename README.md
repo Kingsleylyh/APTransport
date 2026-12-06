@@ -1,5 +1,14 @@
 <p align="center"><img src="public/logo-wide.png" alt="APTransport logo" width="200" /></p>
 
+<p align="center">
+  <a href="https://aptransport-e0ecf.web.app/APTransport-user-story-v2.mp4">
+    <img src="public/video-poster.jpg" alt="Watch the APTransport demo video (30 s)" width="720" />
+  </a>
+  <br />
+  <b>▶ <a href="https://aptransport-e0ecf.web.app/APTransport-user-story-v2.mp4">Watch the demo video (30 s)</a></b>
+  · <a href="public/APTransport-user-story-v2.mp4">download from this repo</a>
+</p>
+
 # APTransport
 
 **Smart Mobility & Campus Life:** a smarter APU shuttle.
